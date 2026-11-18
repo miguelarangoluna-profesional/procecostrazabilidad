@@ -1,0 +1,11 @@
+<th:block th:fragment="fomularioplantilla">
+    <form th:action="@{/formularioregistro}" 
+          th:object="${empleado}" 
+          method="post">
+        <input type="hidden" th:field="*{codigoempleado}"/>
+        <label>Nombre</label>
+        <input type="text" th:field="*{nombres}"/>
+        <input type="submit" th:value="Guardar"/>
+    </form>
+    <a th:href="@{/}" th:text="${'principal'}"></a>
+</th:block>

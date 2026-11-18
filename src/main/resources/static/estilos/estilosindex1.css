@@ -1,0 +1,145 @@
+/* ==========================================================================
+   PALETA DE COLORES: AZUL CIELO & BLANCO (SKY BLUE THEME)
+   ========================================================================== */
+:root {
+    /* Paleta Principal Azul Cielo */
+    --sky-primary: #0284c7;         /* Azul cielo intenso (Acciones/Headers) */
+    --sky-secondary: #38bdf8;       /* Azul cielo claro (Brillos/Bordes) */
+    --sky-gradient-start: #0369a1;  /* Azul cielo profundo */
+    --sky-gradient-end: #38bdf8;    /* Azul cielo brillante */
+    
+    /* Fondos y Superficies */
+    --bg-page: #f0f7fc;             /* Blanco acianado muy tenue */
+    --bg-card: #ffffff;             /* Blanco puro */
+    --bg-card-header: #f8fafc;
+    
+    /* Textos */
+    --text-primary: #0f172a;        /* Azul pizarra oscuro para alta legibilidad */
+    --text-muted: #64748b;          /* Gris azulado secundario */
+    --text-white: #ffffff;
+    
+    /* Bordes y Sombras */
+    --border-color: #e2e8f0;
+    --border-sky: #bae6fd;
+    --shadow-soft: 0 4px 20px -2px rgba(2, 132, 199, 0.08);
+    --shadow-hover: 0 10px 25px -5px rgba(2, 132, 199, 0.18);
+    
+    /* Radio de bordes */
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --transition: all 0.25s ease-in-out;
+}
+
+/* ==========================================================================
+   ESTILOS GENERALES
+   ========================================================================== */
+body {
+    background-color: var(--bg-page) !important;
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navbar Personalizado con Gradiente Azul Cielo */
+.navbar-sky {
+    background: linear-gradient(135deg, var(--sky-gradient-start), var(--sky-gradient-end)) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    letter-spacing: 0.3px;
+}
+
+/* Estilos de Tarjetas */
+.card-custom {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.card-header-sky {
+    background-color: var(--sky-primary) !important;
+    color: var(--text-white) !important;
+    border-top-left-radius: var(--radius-lg) !important;
+    border-top-right-radius: var(--radius-lg) !important;
+    font-weight: 600;
+    padding: 0.9rem 1.25rem;
+}
+
+.card-header-secondary {
+    background-color: #0e7490 !important; /* Azul cian sobrio para diferenciar */
+    color: var(--text-white) !important;
+    border-top-left-radius: var(--radius-lg) !important;
+    border-top-right-radius: var(--radius-lg) !important;
+    font-weight: 600;
+    padding: 0.9rem 1.25rem;
+}
+
+/* Botones de Módulo Personalizados */
+.btn-sky-module {
+    background-color: #ffffff;
+    color: var(--sky-primary);
+    border: 1px solid var(--border-sky);
+    border-radius: var(--radius-md);
+    padding: 0.7rem 1rem;
+    font-weight: 500;
+    transition: var(--transition);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.btn-sky-module:hover {
+    background-color: var(--sky-primary);
+    color: var(--text-white);
+    border-color: var(--sky-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-sky-action {
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-secondary));
+    color: var(--text-white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-sky-action:hover {
+    background: linear-gradient(135deg, var(--sky-gradient-start), var(--sky-primary));
+    color: var(--text-white);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Botón de Prácticas/Test */
+.btn-sky-practice {
+    background-color: #f0f9ff;
+    color: var(--sky-primary);
+    border: 1px dashed var(--sky-secondary);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+}
+
+.btn-sky-practice:hover {
+    background-color: var(--sky-secondary);
+    color: var(--text-white);
+}
+
+/* Títulos de Sección Internos */
+.section-sky-title {
+    color: var(--sky-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--border-sky);
+    padding-bottom: 0.4rem;
+}

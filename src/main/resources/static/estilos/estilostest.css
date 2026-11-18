@@ -1,0 +1,31 @@
+body{
+    background: wheat;
+}
+
+.texto{
+    color: green;
+    background: greenyellow;
+}
+
+.texto2{
+    color: orange;
+    background: white;
+}
+
+.texto-rojo{
+    color: red;
+    font-family: sans-serif;
+    font-size: 24px;
+}
+
+.texto-verde{
+    color: green;
+    font-family: cursive;
+    font-size: 54px;
+}
+
+.parrafoclase{
+    background: goldenrod;
+    border: solid 12px background;
+}
+

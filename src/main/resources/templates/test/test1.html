@@ -1,0 +1,44 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Ventana test</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="stylesheet" th:href="@{/estilos/bootstrap.min.css}"/>
+        <link rel="stylesheet" th:href="@{/estilos/estilostest.css}"/>
+    </head>
+    <body>
+        <div><h2>[[#{test.titulo}]]</h2></div>
+        <a th:href="@{/}" th:text="${'Ir al menú principal'}"></a>
+        <div>
+            <p th:text="${validar=='activo'} ? |Bienvenido señor: ${usuario}|:|No es usuario registrado: ${usuario}|"></p>
+        </div>
+        
+        <p th:class="${estado=='aprobado'}? 'texto':'texto2'" th:text="${estado}"></p>
+        <div>
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="nav-link" 
+                       th:classappend="${opcionMenu == 'inicio'} ? 'active'" 
+                       th:href="@{/inicio}">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" 
+                       th:classappend="${opcionMenu == 'productos'} ? 'active'" 
+                       th:href="@{/productos}">Productos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" 
+                       th:classappend="${opcionMenu == 'reportes'} ? 'active'" 
+                       th:href="@{/reportes}">Reportes</a>
+                </li>
+            </ul>
+        </div>
+        
+        <p th:class="${esurgente}?'texto-rojo':'texto-verde'">parrafo de prueba</p>
+        <div>
+            <p th:class="${parrafo}" th:text="${'parrafo para mostrar'}"></p>
+        </div>
+    </body>
+</html>

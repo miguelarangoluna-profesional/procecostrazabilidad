@@ -1,0 +1,107 @@
+/* ==========================================================================
+   HOJA DE ESTILOS DE LOGIN - TEMA AZUL CIELO & BLANCO
+   ========================================================================== */
+:root {
+    --sky-primary: #0284c7;
+    --sky-secondary: #38bdf8;
+    --sky-dark: #0369a1;
+    --bg-page: #f0f7fc;
+    --bg-card: #ffffff;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-sky: #bae6fd;
+    --shadow-card: 0 15px 35px rgba(2, 132, 199, 0.12);
+    --radius: 16px;
+    --transition: all 0.25s ease-in-out;
+}
+
+body.login-body {
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0f7fc 100%);
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 1.5rem;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-sky);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 2.5rem 2rem;
+    transition: var(--transition);
+}
+
+.brand-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-secondary));
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 1.75rem;
+    box-shadow: 0 6px 15px rgba(2, 132, 199, 0.25);
+}
+
+.custom-alert {
+    border-radius: 10px;
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+}
+
+.input-group-text {
+    background-color: #f8fafc;
+    border-color: var(--border-sky);
+    color: var(--sky-primary);
+}
+
+.form-control {
+    border-color: var(--border-sky);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    border-color: var(--sky-primary);
+    box-shadow: 0 0 0 0.25rem rgba(2, 132, 199, 0.15);
+}
+
+#togglePasswordBtn {
+    border-color: var(--border-sky);
+    color: var(--text-muted);
+}
+
+#togglePasswordBtn:hover {
+    background-color: #f1f5f9;
+    color: var(--sky-primary);
+}
+
+.btn-sky-submit {
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-secondary));
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.btn-sky-submit:hover {
+    background: linear-gradient(135deg, var(--sky-dark), var(--sky-primary));
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+}
+
+.login-footer {
+    border-color: #f1f5f9 !important;
+}

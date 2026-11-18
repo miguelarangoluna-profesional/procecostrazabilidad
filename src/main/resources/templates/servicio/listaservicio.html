@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head>  
+        <title>Lista de Servicios | Sistema de Gestión</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+        <!-- Bootstrap 5 CSS & Icons -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"/>
+
+        <!-- Fuente Poppins -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+        <style>
+            body {
+                font-family: 'Poppins', sans-serif;
+                background: linear-gradient(135deg, #141E30, #243B55);
+                color: #ffffff;
+                min-height: 100vh;
+                padding-bottom: 40px;
+            }
+
+            .card-custom {
+                background: rgba(255, 255, 255, 0.08);
+                border-radius: 16px;
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                padding: 25px;
+            }
+
+            .table {
+                color: #ffffff;
+                margin-bottom: 0;
+            }
+
+            .table thead th {
+                background-color: rgba(255, 255, 255, 0.12);
+                color: #f8fafc;
+                font-weight: 600;
+                border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .table-hover tbody tr:hover {
+                background-color: rgba(255, 255, 255, 0.05);
+                color: #ffffff;
+            }
+
+            .btn-custom {
+                border-radius: 20px;
+                font-weight: 500;
+                padding: 0.4rem 1.2rem;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="container">
+
+            <!-- Encabezado -->
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <h2 class="fw-bold text-white mb-0">
+                    <i class="bi bi-list-task me-2"></i>Lista de Servicios
+                </h2>
+                <div>
+                    <a th:href="@{/}" class="btn btn-outline-light btn-custom me-2">
+                        <i class="bi bi-arrow-left me-1"></i> Principal
+                    </a>
+                    <a th:href="@{/agregarservicio}" class="btn btn-success btn-custom shadow-sm">
+                        <i class="bi bi-plus-lg me-1"></i> Registrar Servicio
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tabla de Datos -->
+            <div class="card-custom mt-4" th:if="${listaservicio != null and !listaservicio.empty}">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle text-center">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Fecha Inicio</th>
+                                <th>Fecha Cierre</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Centro Costo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="servi, contador : ${listaservicio}">
+                                <!-- Índice secuencial -->
+                                <td th:text="${contador.count}" class="fw-bold">1</td>
+
+                                <!-- Formateo de fecha dinámico (Compatible con Java 8 LocalDate) -->
+                                <td th:text="${servi.fechacreacion != null ? #temporals.format(servi.fechacreacion, 'dd/MM/yyyy') : '-'}">01/01/2026</td>
+                                <td th:text="${servi.fechaactualizacion != null ? #temporals.format(servi.fechaactualizacion, 'dd/MM/yyyy') : '-'}">10/01/2026</td>
+
+                                <!-- Descripción -->
+                                <td th:text="${servi.descripcion}" class="text-start">Mantenimiento preventivo de tableros eléctricos</td>
+
+                                <!-- Badge para el Estado del Servicio  <span class="badge bg-success" th:if="${servi.estado == 'ACTIVO' or servi.estado == 'COMPLETADO'}">Activo</span>
+                                    <span class="badge bg-warning text-dark" th:if="${servi.estado == 'EN_PROCESO' or servi.estado == 'PENDIENTE'}">En Proceso</span>
+                                    <span class="badge bg-secondary" th:if="${servi.estado == 'INACTIVO' or servi.estado == null}">Inactivo</span>-->
+                                <td th:switch="${servi.estado}">
+                                    <span th:case='ACTIVO' class="badge border border-success text-success" >ACTIVO</span>
+                                    <span th:case='EN_PROCESO' class="badge border border-warning text-warning">EN PROCESO</span>
+                                    <span th:case="'comenzado'" class="badge border border-danger text-danger">COMENZADO</span>
+                                </td>
+
+                                <!-- Centro de costo (Manejo de valor nulo seguro) -->
+                                <td th:text="${servi.centrocosto != null ? servi.centrocosto.descripcion : 'N/A'}">CC-01</td>
+
+                                <!-- Acciones con sintaxis de URL limpia -->
+                                <td>
+                                    <th:block>
+                                    <a th:href="@{/editarservicio(codigoservicio=${servi.codigoservicio})}"
+                                       class="btn btn-warning btn-sm btn-custom me-1" title="Editar">
+                                        <i class="bi bi-pencil-square"></i> Editar
+                                    </a></th:block>
+                                    <a th:href="@{/eliminarservicio/{id}(id=${servi.codigoservicio})}"
+                                       class="btn btn-danger btn-sm btn-custom"
+                                       onclick="return confirm('¿Está seguro de eliminar este servicio?');" title="Eliminar">
+                                        <i class="bi bi-trash"></i> Eliminar
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Estado Vacío -->
+            <div class="card-custom text-center mt-4 py-5" th:if="${listaservicio == null or listaservicio.empty}">
+                <i class="bi bi-inbox text-white-50 display-4 d-block mb-3"></i>
+                <h4 class="fw-semibold">No existen servicios registrados</h4>
+                <p class="text-white-50 mb-4">Comienza registrando un nuevo servicio en el sistema.</p>
+                <a th:href="@{/agregarservicio}" class="btn btn-success btn-custom">
+                    <i class="bi bi-plus-lg me-1"></i> Registrar Primer Servicio
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Bootstrap 5 JS Bundle -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

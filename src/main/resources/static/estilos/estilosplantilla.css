@@ -1,0 +1,26 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #141E30, #243B55);
+    color: white;
+}
+
+.card-custom {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.table {
+    color: white;
+}
+
+.table thead {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.btn-custom {
+    border-radius: 25px;
+    font-weight: 500;
+}

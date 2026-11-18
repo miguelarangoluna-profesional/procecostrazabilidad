@@ -1,0 +1,61 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package apppostgresymongod.app.service;
+
+import apppostgresymongod.app.dao.trazabilidadDAO;
+import apppostgresymongod.app.domain.programacionevento;
+import apppostgresymongod.app.domain.trazabilidad;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author USUARIO
+ */
+@Service
+public class trazabilidadserviceimplements implements trazabilidadservice{
+
+    @Autowired
+    private trazabilidadDAO tdao;
+    
+    @Autowired
+    private programacioneventoservice pgservice;
+    
+    @Override
+    @Transactional(readOnly = true)
+    public List<trazabilidad> listartrazabilidad() {
+        return (List<trazabilidad>) tdao.findAll();
+    }
+
+    @Override
+    @Transactional()
+    public void guardartrazabilidad(trazabilidad t) {
+        tdao.save(t);
+    }
+
+    @Override
+    @Transactional()
+    public void eliminartrazabilidad(trazabilidad t) {
+        tdao.delete(t);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public trazabilidad buscartrazabilidad(trazabilidad t) {
+        return tdao.findById(t.getCodigotrazabilidad()).orElse(null);
+    }
+
+    @Override
+    public void guardartrabalidadprogramacion(trazabilidad t, int codeprograma) {
+        programacionevento pg = new programacionevento();
+        pg.setCodigoprogramacion(codeprograma);
+        pg = pgservice.buscarprogramacion(pg);
+        t.setProgramaasignado(pg);
+        guardartrazabilidad(t);
+    }
+    
+}

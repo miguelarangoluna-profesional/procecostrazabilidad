@@ -1,0 +1,27 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+}
+
+.card-custom {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.form-control, .form-select {
+    border-radius: 12px;
+}
+
+.btn-custom {
+    border-radius: 25px;
+    font-weight: 500;
+}
+
+.error-text {
+    color: #dc3545;
+    font-size: 0.9rem;
+}
+

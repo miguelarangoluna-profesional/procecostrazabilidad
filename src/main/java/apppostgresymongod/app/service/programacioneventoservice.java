@@ -1,0 +1,16 @@
+package apppostgresymongod.app.service;
+
+import apppostgresymongod.app.domain.programacionevento;
+import java.util.List;
+
+public interface programacioneventoservice {
+    public List<programacionevento> listarprogramacion();
+    
+    public void guardarprogramacion (programacionevento pe);
+    
+    public void eliminarprogramacion (programacionevento pe);
+    
+    public programacionevento buscarprogramacion (programacionevento pe);
+    
+    public void guardarprogramacionempleadoservicio(programacionevento pe, int codeoempleado,int codeservicio);
+}

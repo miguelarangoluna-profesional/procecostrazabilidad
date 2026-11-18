@@ -1,0 +1,56 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Ventana principal</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="stylesheet" th:href="@{../estilos/estilosplantilla.css}"/>
+    </head>
+    <body>
+        <h1>Bienvenidos a la ventana principal</h1>
+        <form th:action="@{/logout}" method="post">
+            <!-- Si tienes CSRF habilitado, Spring inyecta automáticamente el token aquí -->
+            <button type="submit">Cerrar Sesión / Salir</button>
+        </form>
+        <hr/>
+        <a th:href="@{/listaservicio}" th:text="${'lista de servicios'}"></a>
+        <hr/>
+        <a th:href="@{/adicionarordencompra}" th:text="${'lista de ordenes de compra'}"></a>
+        <hr/>
+        <a th:href="@{/listadodecliente}" th:text="${'lista de clientes'}"></a>
+        <hr/>
+        <a th:href="@{/asignaractividad}" th:text="${'asignar actividad'}"></a>
+        <hr/>
+        <a th:href="@{/listadeempleados}" th:text="${'lista de empleados'}"></a>
+        <hr/>
+        <a th:href="@{/listadecentrocosto}" th:text="${'Lista de centro de costos'}"></a>
+        <hr/>
+        <a th:href="@{/listtrazabilidad}" th:text="${'Lista de trazabilidad'}"></a>
+        <hr/>
+        <a th:href="@{/listadeprogramacion}" th:text="${'Lista de programacion'}"></a>
+        <hr/>
+        <a th:href="@{/procesosinterno}" th:text="${'procesos internos'}"></a>
+        <hr/>
+        <a th:href="@{/listaroles}" th:text="${'agregar rol'}"></a>
+        <hr/>
+        <a th:href="@{/agregartipousuario}" th:text="${'agregar tipo de usuario'}"></a>
+        <hr/>
+        <a th:href="@{/listarusuario}" th:text="${'Agregar usuario'}"></a>
+        <hr/>
+        <a th:href="@{/listatest}" th:text="${'formulario test'}"></a>
+        <p th:text="${mensaje}"></p>
+
+        
+        <form th:action="@{/testvariable}" method="get">
+            <select name="areaseleccionada">
+                <option>Areas o procesos</option>
+                <option th:each="area : ${proceso}"
+                        th:text="${area}"
+                        th:value="${area}"></option>
+            </select>
+            <input type="submit" value="Enviar dato"/>
+        </form>
+
+    </body>
+</html>

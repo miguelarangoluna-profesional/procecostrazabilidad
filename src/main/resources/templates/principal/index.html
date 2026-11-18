@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    
+    <title>Panel Principal - Gestión Operativa</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" th:href="@{/estilos/bootstrap.min.css}" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"/>
+    
+    <!-- Hoja de Estilos Personalizada Azul Cielo -->
+    <link rel="stylesheet" th:href="@{/estilos/estilosindex1.css}" />
+</head>
+<body>
+
+    <!-- Navbar Principal Azul Cielo -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-sky mb-4 shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold text-white" th:href="@{/}">
+                <i class="bi bi-gear-wide-connected me-2"></i>Sistema de Gestión
+            </a>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- Usuario Autenticado -->
+                <span class="navbar-text text-white small" sec:authorize="isAuthenticated()">
+                    <i class="bi bi-person-circle me-1"></i>
+                    <span sec:authentication="name">Usuario</span>
+                </span>
+
+                <!-- Logout -->
+                <form th:action="@{/logout}" method="post" class="m-0">
+                    <button type="submit" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                        <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container-fluid px-4">
+
+        <!-- Mensajes de Alerta -->
+        <div th:if="${mensaje}" class="alert alert-info alert-dismissible fade show card-custom border-0 mb-4" role="alert">
+            <i class="bi bi-info-circle-fill me-2 text-info"></i>
+            <span th:text="${mensaje}">Mensaje del sistema</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div class="row g-4">
+            
+            <!-- Panel Lateral de Filtrado -->
+            <div class="col-12 col-md-4 col-lg-3">
+                <div class="card card-custom">
+                    <div class="card-header card-header-sky">
+                        <i class="bi bi-funnel me-2"></i>Selección de Área / Proceso
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/testvariable}" method="get">
+                            <div class="mb-3">
+                                <label for="areaseleccionada" class="form-label small text-muted fw-bold">Áreas Disponibles</label>
+                                <select class="form-select border-sky" id="areaseleccionada" name="areaseleccionada" required>
+                                    <option value="" disabled selected>Seleccione un área...</option>
+                                    <option th:each="area : ${proceso}"
+                                            th:value="${area}"
+                                            th:text="${area}">Área de ejemplo</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-sky-action w-100 py-2">
+                                <i class="bi bi-send me-1"></i> Enviar Dato
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menú de Módulos del Sistema -->
+            <div class="col-12 col-md-8 col-lg-9">
+                <div class="card card-custom">
+                    <div class="card-header card-header-secondary">
+                        <i class="bi bi-grid-3x3-gap-fill me-2"></i>Módulos y Accesos Directos
+                    </div>
+                    <div class="card-body p-4">
+                        
+                        <!-- Sección Operaciones -->
+                        <h6 class="section-sky-title text-uppercase mb-3">Gestión Operativa y Comercial</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/listaservicio}" class="btn-sky-module">
+                                    <i class="bi bi-tools me-2 fs-5"></i>Lista de Servicios
+                                </a>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/listadeordenesdecompra}" class="btn-sky-module">
+                                    <i class="bi bi-cart-plus me-2 fs-5"></i>Órdenes de Compra
+                                </a>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/listadodecliente}" class="btn-sky-module">
+                                    <i class="bi bi-people me-2 fs-5"></i>Lista de Clientes
+                                </a>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/asignaractividad}" class="btn-sky-module">
+                                    <i class="bi bi-clipboard-check me-2 fs-5"></i>Asignar Actividad
+                                </a>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/listadeempleados}" class="btn-sky-module">
+                                    <i class="bi bi-person-badge me-2 fs-5"></i>Lista de Empleados
+                                </a>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/listadecentrocosto}" class="btn-sky-module">
+                                    <i class="bi bi-calculator me-2 fs-5"></i>Centros de Costos
+                                </a>
+                            </div>
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/listtrazabilidad}" class="btn-sky-module">
+                                    <i class="bi bi-diagram-3 me-2 fs-5"></i>Trazabilidad
+                                </a>
+                            </div>
+                            <div sec:authorize="hasAnyRole('supervisor','superadmin')">
+                                <div class="col-sm-6 col-md-4">
+                                    <a th:href="@{/listadeprogramacion}" class="btn-sky-module">
+                                        <i class="bi bi-calendar-week me-2 fs-5"></i>Programación
+                                    </a>
+                                </div>
+                            </div>
+                           
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/procesosinterno}" class="btn-sky-module">
+                                    <i class="bi bi-cpu me-2 fs-5"></i>Procesos Internos
+                                </a>
+                            </div>
+                            <!--
+                            <div class="col-sm-6 col-md-4">
+                                <a th:href="@{/listaroles}" class="btn-sky-module">
+                                    <i class="bi bi-cpu me-2 fs-5"></i>Agregar rol
+                                </a>
+                            </div>-->
+                        </div>
+                        <!-- Sección Administración    sec:authorize="hasRole('ADMIN')"-->
+                        <div sec:authorize="hasAnyRole('supervisor','superadmin')">
+                            <h6 class="section-sky-title text-uppercase mb-3">Configuración y Seguridad</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-sm-6 col-md-4">
+                                    <a th:href="@{/listaroles}" class="btn-sky-module">
+                                        <i class="bi bi-shield-lock me-2 fs-5"></i>Gestión de Roles
+                                    </a>
+                                </div>
+                                <div class="col-sm-6 col-md-4">
+                                    <a th:href="@{/listatiposdeusuario}" class="btn-sky-module">
+                                        <i class="bi bi-person-gear me-2 fs-5"></i>Tipos de Usuario
+                                    </a>
+                                </div>
+                                <div class="col-sm-6 col-md-4">
+                                    <a th:href="@{/listarusuario}" class="btn-sky-module">
+                                        <i class="bi bi-person-plus me-2 fs-5"></i>Gestión de Usuarios
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sección Pruebas / Ventana Práctica -->
+                        <h6 class="section-sky-title text-uppercase mb-3">Entorno de Pruebas</h6>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a th:href="@{/practicatestplantilla}" class="btn-sky-practice">
+                                <i class="bi bi-journal-code me-2"></i>Ventana Práctica
+                            </a>
+                            <a th:href="@{/listatest}" class="btn-sky-practice">
+                                <i class="bi bi-bug me-2"></i>Formulario Test
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script th:src="@{/js/bootstrap.bundle.min.js}" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
