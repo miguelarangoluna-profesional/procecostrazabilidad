@@ -95,13 +95,17 @@
                                         Eliminar
                                     </a>
                                     <th:block>
-                                        <a th:href="@{editarprogramacion(codigoempleado=${listaprogra.codigoprogramacion})}"
+                                        <a th:href="@{/editarprogramacion(codigoempleado=${listaprogra.codigoprogramacion})}"
                                            class="btn btn-success btn-sm btn-custom">
                                             Editar
                                         </a>
                                     </th:block>
-                                    <a th:href="@{/listartrazabilidad}" th:text="${'preparar trazabilidad'}"
-                                       class="btn btn-light btn-sm btn-custom"></a>
+                                    <th:block th:if="${listaprogra.estadoasignacion=='sin asignar tareas'}">
+                                        <a th:href="@{/listartrazabilidad}" th:text="${'Agregar trazabilidad'}"
+                                            class="btn btn-light btn-sm btn-custom">
+                                        </a>
+                                    </th:block>
+                                    
                                 </td>
                             </tr>
                         </tbody>

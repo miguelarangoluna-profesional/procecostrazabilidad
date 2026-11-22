@@ -36,7 +36,8 @@ public class programacionevento implements Serializable{
     private LocalDate fechaactualizada;
     
     @ToString.Include
-    private String estadoasignacion;
+    @Column(name = "estadoasignacion", nullable = false, columnDefinition = "varchar(50) default 'sin asignar tareas'")
+    private String estadoasignacion ="sin asignar tareas";
     
     @ManyToOne()
     @JoinColumn(name = "cod_servicio",referencedColumnName = "codigoservicio")

@@ -54,6 +54,7 @@ public class trazabilidadserviceimplements implements trazabilidadservice{
         programacionevento pg = new programacionevento();
         pg.setCodigoprogramacion(codeprograma);
         pg = pgservice.buscarprogramacion(pg);
+        pg.setEstadoasignacion("asignado");
         t.setProgramaasignado(pg);
         guardartrazabilidad(t);
     }
