@@ -65,5 +65,10 @@ public class programacioneventoserviceimplements implements programacioneventose
         pe.setEmpleado(e);
         guardarprogramacion(pe);
     }
+
+    @Override
+    public List<programacionevento> consultaestadoservicio(Integer codigo) {
+        return pgdao.findByServicio_Codigoservicio(codigo);
+    }
     
 }

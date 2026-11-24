@@ -101,15 +101,13 @@
                                         </a>
                                     </th:block>
                                     <th:block th:if="${listaprogra.estadoasignacion=='sin asignar tareas'}">
-                                        <a th:href="@{/listartrazabilidad}" th:text="${'Agregar trazabilidad'}"
+                                        <a th:href="@{'/listartrazabilidadporservicio/'+${listaprogra.servicio?.codigoservicio}}" th:text="${'Agregar trazabilidad'}"
                                             class="btn btn-light btn-sm btn-custom">
                                         </a>
                                     </th:block>
-                                    
                                 </td>
                             </tr>
                         </tbody>
-
                     </table>
                 </div>
 

@@ -13,4 +13,6 @@ public interface programacioneventoservice {
     public programacionevento buscarprogramacion (programacionevento pe);
     
     public void guardarprogramacionempleadoservicio(programacionevento pe, int codeoempleado,int codeservicio);
+
+    public List<programacionevento> consultaestadoservicio(Integer codigo);
 }
