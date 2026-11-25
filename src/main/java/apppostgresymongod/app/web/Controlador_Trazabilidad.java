@@ -53,6 +53,8 @@ public class Controlador_Trazabilidad {
     @GetMapping("/listartrazabilidad")
     public String listartrazabilidad(Model modelo){
         var lista = trservice.listartrazabilidad();
+        
+        modelo.addAttribute("registrar", trservice);
         modelo.addAttribute("listatrazabilidad", trservice.listartrazabilidad());
         return "trazabilidad/listatrazabilidad";
     }
@@ -98,34 +100,47 @@ public class Controlador_Trazabilidad {
         log.info("trazabilida {}",tr);
         actividad.add(tr);
         log.info("tareas vacias {}",actividad);
+        int codigoprograma = codeprogra;
         modelo.addAttribute("trazabilidad",new trazabilidad());
+        modelo.addAttribute("codigoprograma", codigoprograma);
+        modelo.addAttribute("codigotraza", codetraza);
         modelo.addAttribute("listadetareas",actividad);
         return "trazabilidad/formulariotrazabilidadyprogramacion";
     }
     
     @GetMapping("/agregartarea")
     public String agregartarea(@ModelAttribute ("asignaciontareas") List<trazabilidad> actividad,
+            @RequestParam("codigoprograma")String codeprogram,
             @ModelAttribute("trazabilidad") trazabilidad tr,
             Model modelo){
+        System.out.println("el codigo del programa es: "+codeprogram);
+        System.out.println("tarea agregada: "+tr);
+        
         actividad.add(tr);
         System.out.println(actividad.size());
         modelo.addAttribute("listadetareas", actividad);
+        modelo.addAttribute("codigoprograma", codeprogram);
         modelo.addAttribute("trazabilidad", new trazabilidad());
-        log.info("tarea {}",actividad);
+        log.info("tarea {} y el codigoprograma es: ",actividad,codeprogram);
+        log.info("el codigo de programa es: "+codeprogram);
         return "trazabilidad/formulariotrazabilidadyprogramacion";
     }
     
-    @GetMapping("/eliminartarea/{eliminar}")
+    @GetMapping("/eliminartarea/{eliminar}/{codeprograma}")
     public String eliminarseleccion(
             @ModelAttribute("asignaciontareas") List<trazabilidad> asignaciontareas,
             @PathVariable("eliminar")int posicion,
+            @PathVariable("codeprograma") int codeprogram,
             Model modelo){
         System.out.println("posicion: "+posicion);
         System.out.println("tamaño de la lista es: "+asignaciontareas.size());
         log.info("listado de tareas: {}",asignaciontareas);
         asignaciontareas.remove(posicion);
         modelo.addAttribute("trazabilidad", new trazabilidad());
-        return "redirect:/";
+        modelo.addAttribute("listadetareas", asignaciontareas);
+        modelo.addAttribute("codigoprograma", codeprogram);
+//        return "redirect:/";
+        return "trazabilidad/formulariotrazabilidadyprogramacion";
     }
     
     @GetMapping("/limpiar")
@@ -144,6 +159,9 @@ public class Controlador_Trazabilidad {
         return "redirect:/";
     }
     
+    
+    
+    
     @GetMapping("/editartarea")
     public String editartarea(@RequestParam("posicion") int posicion,
             @ModelAttribute("asignaciontareas")List<trazabilidad> tarea,
@@ -160,4 +178,48 @@ public class Controlador_Trazabilidad {
         modelo.addAttribute("trazabilidad", tr);
         return "trazabilidad/formulariotrazabilidadyprogramacion";
     }
+    
+    @GetMapping("/listartrazabilidadporservicio/{codigo}")
+    public String consultaestadoprogramacion(@PathVariable("codigo")int codigo,Model modelo){
+        System.out.println("El codigodel servicio es: "+codigo);
+        List<trazabilidad> lista = new ArrayList<>();
+        lista = trservice.consultatrazabilidaporservicio(codigo);
+        String estado=null;
+        for(trazabilidad tr : lista){
+            System.out.println("descripo servicio: "+tr.getEstado());
+            estado =tr.getEstado() ;
+        }
+        if("SINASIGNAR".equals(estado)){
+            System.out.println("estado: "+estado);
+            System.out.println("No hay tareas");
+        }else{
+            System.out.println(estado);
+        }
+        lista.forEach(System.out::println);
+        modelo.addAttribute("lista de servicio", lista);
+        modelo.addAttribute("listatrazabilidad", lista);
+        
+        return "trazabilidad/listatrazabilidadyprograma";
+    }
+      
+    @PostMapping("/actualizartareas")
+    public String actualizartareas(@RequestParam("codigoprograma") String codigoprograma,
+            trazabilidad tr,
+            @ModelAttribute("asignaciontareas") List<trazabilidad> tareas){
+        System.out.println("codigo del programa: "+codigoprograma);
+        int codeprogra = Integer.parseInt(codigoprograma);
+        System.out.println("codeprograma "+codeprogra);
+        tareas.forEach(System.out::println);
+        trservice.guardartareas(tareas, codeprogra);
+        tareas.clear();
+        return "redirect:/limpiarstatus";
+    }
+           
+    @GetMapping("/editartrazabilidad")
+    public String editartrazabilidad(trazabilidad tr){
+        System.out.println("trazabilidad a editar: "+tr.getCodigotrazabilidad());
+        return "redirect:/";
+    }
+    
+    
 }

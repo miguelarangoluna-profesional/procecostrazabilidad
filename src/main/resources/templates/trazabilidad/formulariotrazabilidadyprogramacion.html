@@ -68,6 +68,10 @@
                                  th:errors="*{codigotrazabilidad}">
                             </div>
                         </div>
+                        <div class="col-md-12">
+                            <input type="hidden" name="codigoprograma" th:value="${codigoprograma}" />
+                        </div>
+                        
 
                         <div class="col-md-12">
                             <label class="form-label">Descripcion tarea</label>
@@ -145,7 +149,8 @@
                             <td th:text="${listraza.programaasignado?.empleado?.nombres}"></td>
 
                             <td>
-                                <a th:href="@{'/eliminartarea/' + ${contador.index}}"
+                                <!--<a th:href="@{'/eliminartarea/' + ${contador.index}}"-->
+                                <a th:href="@{'/eliminartarea/' + ${contador.index}+'/'+${codigoprograma}}"
                                    class="btn btn-danger btn-sm btn-custom">
                                     Eliminar
                                 </a>
@@ -157,7 +162,17 @@
                         </tr>
                     </tbody>
                 </table>
+                <div>
+                <form th:action="@{/actualizartareas}"
+                      method="post">
+                    <input type="hidden" name="codigoprograma" th:value="${codigoprograma}"/>
+                    <input type="submit" value="guardar tareas"/>
+                </form>
+            </div>
             </th:block>
+            
+            
+            
             <div th:if="${listadetareas == null or listadetareas.empty}">
                 <h2>Lista de tareas se encuentra vacias</h2>
             </div>

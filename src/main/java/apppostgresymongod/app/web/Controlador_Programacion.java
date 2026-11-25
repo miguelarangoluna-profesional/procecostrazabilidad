@@ -7,6 +7,7 @@ package apppostgresymongod.app.web;
 import apppostgresymongod.app.domain.programacionevento;
 import apppostgresymongod.app.procesos.areasinternas;
 import apppostgresymongod.app.service.programacioneventoservice;
+import apppostgresymongod.app.service.trazabilidadservice;
 import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +36,8 @@ public class Controlador_Programacion {
     @Autowired
     private programacioneventoservice pgservice;
     
-    
+    @Autowired
+    private trazabilidadservice trservice;
     
     @GetMapping("/listarprogramacion")
     public ModelAndView listarprogramacion (Model modelo){
@@ -72,31 +74,13 @@ public class Controlador_Programacion {
         return "redirect:/listarprogramacion";
     }
     
+    
     @GetMapping("/editarprogramacion")
     public String editarprogramacion(){
         System.out.println("editar programacion");
         return "redirect:/";
     }
     
-    @GetMapping("/listartrazabilidadporservicio/{codigo}")
-    public String consultaestadoprogramacion(@PathVariable("codigo")int codigo,Model modelo){
-        System.out.println("El codigodel servicio es: "+codigo);
-        List<programacionevento> lista = new ArrayList<>();
-        lista = pgservice.consultaestadoservicio(codigo);
-        String estado=null;
-        for(programacionevento pe : lista){
-            System.out.println("descripo servicio: "+pe.getServicio());
-            estado=pe.getServicio().getEstado();
-        }
-        if("SINASIGNAR".equals(estado)){
-            System.out.println("estado: "+estado);
-            System.out.println("No hay tareas");
-        }else{
-            System.out.println(estado);
-        }
-        lista.forEach(System.out::println);
-        modelo.addAttribute("lista de servicio", lista);
-        modelo.addAttribute("listatrazabilidad", lista);
-        return "trazabilidad/listatrazabilidad";
-    }
+    
+    
 }

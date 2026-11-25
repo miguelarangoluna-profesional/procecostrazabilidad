@@ -14,7 +14,7 @@
         <div>
             <p th:text="${validar=='activo'} ? |Bienvenido señor: ${usuario}|:|No es usuario registrado: ${usuario}|"></p>
         </div>
-        
+
         <p th:class="${estado=='aprobado'}? 'texto':'texto2'" th:text="${estado}"></p>
         <div>
             <ul class="nav nav-pills">
@@ -35,10 +35,17 @@
                 </li>
             </ul>
         </div>
-        
+
         <p th:class="${esurgente}?'texto-rojo':'texto-verde'">parrafo de prueba</p>
         <div>
             <p th:class="${parrafo}" th:text="${'parrafo para mostrar'}"></p>
         </div>
+
+   
+        <div class="card-custom text-center mt-4"
+             th:if="${listatrazabilidad == null or listatrazabilidad.empty}">
+            <p class="mb-0">No existen trazabilidad registradas.</p>
+        </div>
+
     </body>
 </html>

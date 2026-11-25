@@ -29,8 +29,11 @@ public class trazabilidad implements Serializable{
     @ToString.Include
     private String estado;
     
+    @ToString.Include
     private String descripciontarea;
     
+    
+    @ToString.Include
     @ManyToOne()
     @JoinColumn(name = "cod_programacion",referencedColumnName = "codigoprogramacion")
     private programacionevento programaasignado;

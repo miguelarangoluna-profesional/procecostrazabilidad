@@ -58,5 +58,23 @@ public class trazabilidadserviceimplements implements trazabilidadservice{
         t.setProgramaasignado(pg);
         guardartrazabilidad(t);
     }
+
+    @Override
+    public List<trazabilidad> consultatrazabilidaporservicio(Integer codigo) {
+        return tdao.findByProgramaasignado_Servicio_Codigoservicio(codigo);
+    }
+
+    @Override
+    public void guardartareas(List<trazabilidad> tareas, Integer codeprograma) {
+        programacionevento pe = new programacionevento();
+        pe.setCodigoprogramacion(codeprograma);
+        pe = pgservice.buscarprogramacion(pe);
+        trazabilidad tr = new trazabilidad();
+        
+        for(trazabilidad actividades : tareas){
+            actividades.setProgramaasignado(pe);
+            tdao.save(actividades);
+        }
+    }
     
 }
