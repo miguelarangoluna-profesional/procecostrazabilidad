@@ -163,9 +163,14 @@ public class Controlador_Test {
     }
     
     @PostMapping("/formulariouno")
-    public String formulariotest(@ModelAttribute empleado e){
+    public String formulariotest(@ModelAttribute empleado e,
+            @RequestParam String accion,
+            Model modelo){
+        log.info("accion {}",accion);
         log.info("los datos del empleado son: {}",e);
-        return "redirect:/";
+        modelo.addAttribute("empleado", e);
+        modelo.addAttribute("listaproducto", pservice.listarproducto());
+        return "test/listatest";
     }
 
 }
