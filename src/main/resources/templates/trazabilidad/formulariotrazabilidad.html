@@ -58,17 +58,25 @@
                 <form th:action="@{/guardartrazabilidad}"
                       th:object="${trazabilidad}"
                       method="post">
+                    <th:block th:if="${datosprogramacion != null}">
+                        <p th:text="${datosprogramacion?.servicio?.descripcion}"></p>
+                    </th:block>
+                    <th:block>
+                        <div th:if="${datosprogramacion != null}" th:object="${datosprogramacion}">
+                            <p th:text="*{fechaasignada}"></p>
+                        </div>
+                    </th:block>
 
                     <div class="row g-3">
-                        
-                         <div class="col-md-12">
-                             <input type="hidden" class="form-control" th:field="*{codigotrazabilidad}" />
+
+                        <div class="col-md-12">
+                            <input type="hidden" class="form-control" th:field="*{codigotrazabilidad}" />
                             <div class="error-text"
                                  th:if="${#fields.hasErrors('codigotrazabilidad')}"
                                  th:errors="*{codigotrazabilidad}">
                             </div>
                         </div>
-                        
+
 
                         <div class="col-md-12">
                             <label class="form-label">Fecha inicio</label>
@@ -87,8 +95,8 @@
                                  th:errors="*{fechaprogramacionfin}">
                             </div>
                         </div>
-                        
-                         <div class="col-md-12">
+
+                        <div class="col-md-12">
                             <label class="form-label">Descripcion tarea</label>
                             <input type="text" class="form-control" th:field="*{descripciontarea}" />
                             <div class="error-text"
@@ -96,7 +104,7 @@
                                  th:errors="*{descripciontarea}">
                             </div>
                         </div>
-                        
+
                         <div class="col-md-12">
                             <label class="form-label">Estado</label>
                             <input type="text" class="form-control" th:field="*{estado}" />
@@ -105,17 +113,17 @@
                                  th:errors="*{estado}">
                             </div>
                         </div>
-
-
-                        <div>
-                            <label class="form-label">Seleccione programacion</label>
-                            <select name="codeprograma">
-                                <option>Seleccione programacion</option>
-                                <option th:each="pg : ${listaprogram}"
-                                        th:text="|El estado de ${pg.servicio?.descripcion} y se encuentra: ${pg.estadoasignacion} |"
-                                        th:value="${pg.codigoprogramacion}"></option>
-                            </select>
-                        </div>
+                        <th:block th:if="${!#lists.isEmpty(listaprogram)}">
+                            <div>
+                                <label class="form-label">Seleccione programacion</label>
+                                <select name="codeprograma">
+                                    <option>Seleccione programacion</option>
+                                    <option th:each="pg : ${listaprogram}"
+                                            th:text="|El estado de ${pg.servicio?.descripcion} y se encuentra: ${pg.estadoasignacion} |"
+                                            th:value="${pg.codigoprogramacion}"></option>
+                                </select>
+                            </div>
+                        </th:block>
                         <!-- Botón -->
                         <div class="col-12 text-end mt-3">
                             <button type="submit"

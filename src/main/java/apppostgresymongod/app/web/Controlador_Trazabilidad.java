@@ -101,6 +101,7 @@ public class Controlador_Trazabilidad {
         actividad.add(tr);
         log.info("tareas vacias {}",actividad);
         int codigoprograma = codeprogra;
+        modelo.addAttribute("programaconevento", pe);
         modelo.addAttribute("trazabilidad",new trazabilidad());
         modelo.addAttribute("codigoprograma", codigoprograma);
         modelo.addAttribute("codigotraza", codetraza);
@@ -149,6 +150,7 @@ public class Controlador_Trazabilidad {
             Model modelo,
             trazabilidad tr){
         tareas.clear();
+        modelo.addAttribute("programaconevento", new programacionevento());
         modelo.addAttribute("listadetareas", tareas);
         return "trazabilidad/formulariotrazabilidadyprogramacion";
     }
@@ -216,9 +218,19 @@ public class Controlador_Trazabilidad {
     }
            
     @GetMapping("/editartrazabilidad")
-    public String editartrazabilidad(trazabilidad tr){
+    public String editartrazabilidad(trazabilidad tr,
+            Model modelo
+    ){
         System.out.println("trazabilidad a editar: "+tr.getCodigotrazabilidad());
-        return "redirect:/";
+        tr= trservice.buscartrazabilidad(tr);
+        programacionevento datosprogramacion = new programacionevento();
+        datosprogramacion = tr.getProgramaasignado();
+        System.out.println("programacionevento:**** "+datosprogramacion);
+        System.out.println("trazabilidad es: "+tr);
+        modelo.addAttribute("trazabilidad", tr);
+        modelo.addAttribute("datosprogramacion",datosprogramacion);
+        modelo.addAttribute("listaprogram", null);
+        return "trazabilidad/formulariotrazabilidad";
     }
     
     

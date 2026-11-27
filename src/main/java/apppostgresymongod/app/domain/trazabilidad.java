@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDate;
 import lombok.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @Entity
 @Getter
@@ -21,9 +22,11 @@ public class trazabilidad implements Serializable{
     private Integer codigotrazabilidad;
     
     @ToString.Include
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaprogramacioninicio;
     
     @ToString.Include
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaprogramacionfin;
     
     @ToString.Include

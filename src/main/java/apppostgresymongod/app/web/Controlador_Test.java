@@ -3,6 +3,7 @@ package apppostgresymongod.app.web;
 import apppostgresymongod.app.domain.adicional;
 import apppostgresymongod.app.domain.empleado;
 import apppostgresymongod.app.domain.producto;
+import apppostgresymongod.app.service.empleadoservice;
 import apppostgresymongod.app.service.productoservice;
 import java.time.LocalDate;
 import java.util.List;
@@ -25,6 +26,9 @@ public class Controlador_Test {
 
     @Autowired
     private productoservice pservice;
+    
+    @Autowired
+    private empleadoservice eservice;
 
     @GetMapping("/pruebasgenerales")
     public String pruebasgenerales(Model modelo, @RequestParam("texto") String texto, @RequestParam("estado") boolean estado) {
@@ -173,4 +177,12 @@ public class Controlador_Test {
         return "test/listatest";
     }
 
+    @GetMapping("/formulariogeneral")
+    public String formulariogeneral(empleado e,Model modelo){
+        var lista = eservice.listarempleado();
+        modelo.addAttribute("listaempleado", lista);
+        modelo.addAttribute("empleado",new empleado());
+        return "redirect:/";
+    }
+    
 }
