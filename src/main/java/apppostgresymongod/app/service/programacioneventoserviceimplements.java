@@ -70,5 +70,19 @@ public class programacioneventoserviceimplements implements programacioneventose
     public List<programacionevento> consultaestadoservicio(Integer codigo) {
         return pgdao.findByServicio_Codigoservicio(codigo);
     }
+
+    @Override
+    public Long contadorfilas() {
+        return pgdao.countBy();
+    }
+
+    @Override
+    public void guardarprogramacionservicio(programacionevento pe, int codeservicio) {
+        servicio s = new servicio();
+        s.setCodigoservicio(codeservicio);
+        s = sservice.buscarservicio(s);
+        pe.setServicio(s);
+        guardarprogramacion(pe);
+    }
     
 }

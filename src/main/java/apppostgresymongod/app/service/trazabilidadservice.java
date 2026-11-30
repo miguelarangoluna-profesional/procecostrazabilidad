@@ -17,4 +17,6 @@ public interface trazabilidadservice {
     public void guardartrabalidadprogramacion(trazabilidad t, int codeprograma);
     
     public List<trazabilidad> consultatrazabilidaporservicio(Integer codigo);
+    
+    public Long contaractividades();
 }

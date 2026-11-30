@@ -15,4 +15,8 @@ public interface programacioneventoservice {
     public void guardarprogramacionempleadoservicio(programacionevento pe, int codeoempleado,int codeservicio);
 
     public List<programacionevento> consultaestadoservicio(Integer codigo);
+    
+    public void guardarprogramacionservicio(programacionevento pe,int codeservicio);
+    
+    public Long contadorfilas();
 }

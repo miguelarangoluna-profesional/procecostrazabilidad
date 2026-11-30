@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package apppostgresymongod.app.web;
 
 import apppostgresymongod.app.domain.programacionevento;
@@ -25,62 +21,68 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;
 
-/**
- *
- * @author USUARIO
- */
 @Controller
 @Slf4j
 public class Controlador_Programacion {
-    
+
     @Autowired
     private programacioneventoservice pgservice;
-    
+
     @Autowired
     private trazabilidadservice trservice;
-    
+
     @GetMapping("/listarprogramacion")
-    public ModelAndView listarprogramacion (Model modelo){
-        var lista = pgservice.listarprogramacion();
+    public ModelAndView listarprogramacion(Model modelo) {
+//        var lista = pgservice.listarprogramacion();
         return new ModelAndView("redirect:/listaprogramacionempleado");
     }
     
-    @GetMapping("/listaprogramacionempleado")
-    public String listatareasempleado(Model modelo){
+    @GetMapping("/listadeprogramaciongeneral")
+    public String listaprogram(Model modelo){
         modelo.addAttribute("listaprogramacion", pgservice.listarprogramacion());
         return "programacion/listarprogramacion";
     }
-    
+
+    @GetMapping("/listaprogramacionempleado")
+    public String listatareasempleado(Model modelo) {
+        modelo.addAttribute("listaprogramacion", pgservice.listarprogramacion());
+        return "programacion/listarprogramacion";
+    }
+
     @PostMapping("/guardarprogramacion")
     public String guardarprogramacion(@Valid @ModelAttribute("programacionevento") programacionevento pe,
             BindingResult errores,
-            @RequestParam("codeempleado") int codeempleado,
-            @RequestParam("codeservicio") int codeservicio){
-        if(errores.hasErrors()){
+            @RequestParam("codeempleado") String codestringempleado,
+            @RequestParam("codeservicio") int codeservicio) {
+        if (errores.hasErrors()) {
             return "programacion/formularioprogramacion";
         }
-        pgservice.guardarprogramacionempleadoservicio(pe, codeempleado, codeservicio);
-        return "redirect:/listadeprogramacion";
+        if ("No asignado".equals(codestringempleado)) {
+            System.out.println("no tiene asignado un empleado");
+            pgservice.guardarprogramacionservicio(pe, codeservicio);
+            return "redirect:/listadeprogramacion";
+        } else {
+            int codeempleado = Integer.parseInt(codestringempleado);
+            pgservice.guardarprogramacionempleadoservicio(pe, codeempleado, codeservicio);
+        }
+
+        return "redirect:/listarprogramacion";
     }
-    
-    
+
     @GetMapping("/eliminarprogramacion/{codigoprogramacion}")
-    public String eliminarprogramacion(programacionevento pe){
-        System.out.println("programacion es: "+pe);
+    public String eliminarprogramacion(programacionevento pe) {
+        System.out.println("programacion es: " + pe);
 //        pe = pgservice.buscarprogramacion(pe);
 //        log.info("los datos de la programacion son: {} ",pe);
         pgservice.eliminarprogramacion(pe);
         System.out.println("eliminar programacion");
         return "redirect:/listarprogramacion";
     }
-    
-    
+
     @GetMapping("/editarprogramacion")
-    public String editarprogramacion(){
+    public String editarprogramacion() {
         System.out.println("editar programacion");
         return "redirect:/";
     }
-    
-    
-    
+
 }

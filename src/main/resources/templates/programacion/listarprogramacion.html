@@ -59,7 +59,7 @@
                     </a>
                 </div>
             </div>
-
+           <p th:text="|Hay ${listaderpogramaciones} programaciones asignadas|"></p>
             <div class="card-custom mt-4"
                  th:if="${listaprogramacion != null and !listaprogramacion.empty}">
 
@@ -112,6 +112,7 @@
                 </div>
 
             </div>
+           <a>enviando a otro controladom</a>
             <div class="card-custom text-center mt-4"
                  th:if="${listaprogramacion == null or listaprogramacion.empty}">
                 <p class="mb-0">No existen servicios registrados.</p>

@@ -16,4 +16,6 @@ public interface trazabilidadDAO extends JpaRepository<trazabilidad, Integer>{
     
     public List<trazabilidad> findByProgramaasignado_Servicio_Codigoservicio(Integer codigo);
     
+    Long countBy();
+    
 }

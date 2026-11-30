@@ -76,5 +76,10 @@ public class trazabilidadserviceimplements implements trazabilidadservice{
             tdao.save(actividades);
         }
     }
+
+    @Override
+    public Long contaractividades() {
+        return tdao.countBy();
+    }
     
 }

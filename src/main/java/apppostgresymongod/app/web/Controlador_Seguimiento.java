@@ -54,7 +54,7 @@ public class Controlador_Seguimiento {
 
     @Autowired
     private trazabilidadservice tzservice;
-
+    
     @GetMapping("/asignaractividad")
     public ResponseEntity listaractividad() {
         var lista = sservice.listarservicio();
@@ -131,6 +131,7 @@ public class Controlador_Seguimiento {
 
     @GetMapping("/listtrazabilidad")
     public String listatrazabilidad(Model modelo) {
+        modelo.addAttribute("cantidadtrababilidad", tzservice.contaractividades());
         modelo.addAttribute("listatrazabilidad", tzservice.listartrazabilidad());
         return "trazabilidad/listatrazabilidad";
     }
@@ -145,6 +146,7 @@ public class Controlador_Seguimiento {
     @GetMapping("/listadeprogramacion")
     public String listaprogramacion(Model modelo) {
         modelo.addAttribute("listaprogramacion", peservice.listarprogramacion());
+        modelo.addAttribute("listaderpogramaciones", peservice.contadorfilas());
         return "programacion/listarprogramacion";
     }
 

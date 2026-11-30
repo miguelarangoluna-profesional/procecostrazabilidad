@@ -28,5 +28,10 @@ public class controlador {
     public String accesodenegado() {
         return "errores/403";
     }
+    
+    @GetMapping("/enviandoacontroladortest")
+    public String mensaje(){
+        return "redirect:/reportes";
+    }
 
 }

@@ -87,20 +87,12 @@
                                  th:errors="*{fechaactualizada}">
                             </div>
                         </div>
-                        <!--
-                                                <div class="col-md-12">
-                                                    <label class="form-label">Estado de asignacion</label>
-                                                    <input type="text"  class="form-control" th:field="*{estadoasignacion}" />
-                                                    <div class="error-text"
-                                                         th:if="${#fields.hasErrors('estadoasignacion')}"
-                                                         th:errors="*{estadoasignacion}">
-                                                    </div>
-                                                </div>-->
 
                         <div>
                             <label class="form-label">Seleccione empleado</label>
                             <select name="codeempleado">
                                 <option>Seleccione empleado</option>
+                                <option>No asignado</option>
                                 <option th:each="empleados : ${listaempleado}"
                                         th:text="${empleados.nombres}"
                                         th:value="${empleados.codigoempleado}"></option>

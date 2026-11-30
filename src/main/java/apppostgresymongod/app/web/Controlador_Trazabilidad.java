@@ -53,7 +53,6 @@ public class Controlador_Trazabilidad {
     @GetMapping("/listartrazabilidad")
     public String listartrazabilidad(Model modelo){
         var lista = trservice.listartrazabilidad();
-        
         modelo.addAttribute("registrar", trservice);
         modelo.addAttribute("listatrazabilidad", trservice.listartrazabilidad());
         return "trazabilidad/listatrazabilidad";

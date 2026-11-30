@@ -8,4 +8,6 @@ public interface programacionDAO extends JpaRepository<programacionevento, Integ
     
     public List<programacionevento> findByServicio_Codigoservicio(Integer codigo);
     
+    Long countBy();
+    
 }
