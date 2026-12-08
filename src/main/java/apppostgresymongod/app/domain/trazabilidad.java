@@ -10,6 +10,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 @Getter
 @Setter
 @ToString(onlyExplicitlyIncluded = true)
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Table(name = "trazabilidad")
 @AllArgsConstructor
 @NoArgsConstructor
@@ -19,6 +20,8 @@ public class trazabilidad implements Serializable{
     @Id
     @Column(name = "codigotrazabilidad")
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @ToString.Include
+    @EqualsAndHashCode.Include
     private Integer codigotrazabilidad;
     
     @ToString.Include

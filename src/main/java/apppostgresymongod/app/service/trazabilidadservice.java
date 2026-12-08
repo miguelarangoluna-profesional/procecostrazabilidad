@@ -12,6 +12,10 @@ public interface trazabilidadservice {
     
     public void eliminartrazabilidad(trazabilidad t);
     
+    public void deletetrazabilidad(int codigo);
+    
+    public void borradodirecto(int codigo);
+    
     public trazabilidad buscartrazabilidad(trazabilidad t);
     
     public void guardartrabalidadprogramacion(trazabilidad t, int codeprograma);
@@ -19,4 +23,6 @@ public interface trazabilidadservice {
     public List<trazabilidad> consultatrazabilidaporservicio(Integer codigo);
     
     public Long contaractividades();
+    
+    
 }

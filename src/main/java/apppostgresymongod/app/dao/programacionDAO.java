@@ -10,4 +10,6 @@ public interface programacionDAO extends JpaRepository<programacionevento, Integ
     
     Long countBy();
     
+    public programacionevento findByCodigoprogramacion(int codigo);
+    
 }

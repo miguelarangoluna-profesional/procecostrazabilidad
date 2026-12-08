@@ -55,11 +55,11 @@
                 <div>
                     <a th:href="@{/}" class="btn btn-light btn-custom me-2">← Principal</a>
                     <a th:href="@{/agregarprogramacion}" class="btn btn-success btn-custom">
-                        + Registrar de programacion
+                        + Registrar programacion
                     </a>
                 </div>
             </div>
-           <p th:text="|Hay ${listaderpogramaciones} programaciones asignadas|"></p>
+            <p th:text="|Hay ${listaderpogramaciones} programaciones asignadas|"></p>
             <div class="card-custom mt-4"
                  th:if="${listaprogramacion != null and !listaprogramacion.empty}">
 
@@ -86,7 +86,7 @@
                                 <td th:text="${listaprogra.fechaactualizada}"></td>
 
                                 <td th:text="${listaprogra.estadoasignacion}"></td>
-                                
+
                                 <td th:text="${listaprogra.servicio?.descripcion}"></td>
 
                                 <td>
@@ -100,9 +100,10 @@
                                             Editar
                                         </a>
                                     </th:block>
-                                    <th:block th:if="${listaprogra.estadoasignacion=='sin asignar tareas'}">
-                                        <a th:href="@{'/listartrazabilidadporservicio/'+${listaprogra.servicio?.codigoservicio}}" th:text="${'Agregar trazabilidad'}"
-                                            class="btn btn-light btn-sm btn-custom">
+                                    <th:block th:if="${listaprogra.estadoasignacion=='asignado'}">
+                                        <!--<a th:href="@{'/listartrazabilidadporservicio/'+${listaprogra.servicio?.codigoservicio}+'/'+${listaprogra.codigoprogramacion}}" th:text="${'Agregar actividad'}"-->
+                                        <a th:href="@{'/programartareas/'+${listaprogra.codigoprogramacion}}" th:text="${'Agregar actividad'}"
+                                           class="btn btn-light btn-sm btn-custom">
                                         </a>
                                     </th:block>
                                 </td>
@@ -112,7 +113,7 @@
                 </div>
 
             </div>
-           <a>enviando a otro controladom</a>
+            <a>enviando a otro controladom</a>
             <div class="card-custom text-center mt-4"
                  th:if="${listaprogramacion == null or listaprogramacion.empty}">
                 <p class="mb-0">No existen servicios registrados.</p>

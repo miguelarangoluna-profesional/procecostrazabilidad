@@ -61,6 +61,7 @@ public class programacioneventoserviceimplements implements programacioneventose
         e.setCodigoempleado(codeoempleado);
         s = sservice.buscarservicio(s);
         e = eservice.buscarempleado(e);
+        pe.setEstadoasignacion("asignado");
         pe.setServicio(s);
         pe.setEmpleado(e);
         guardarprogramacion(pe);
@@ -81,8 +82,14 @@ public class programacioneventoserviceimplements implements programacioneventose
         servicio s = new servicio();
         s.setCodigoservicio(codeservicio);
         s = sservice.buscarservicio(s);
+        
         pe.setServicio(s);
         guardarprogramacion(pe);
+    }
+
+    @Override
+    public programacionevento buscarprogramacionporcodigo(int codigoprogramacion) {
+        return pgdao.findByCodigoprogramacion(codigoprogramacion);
     }
     
 }

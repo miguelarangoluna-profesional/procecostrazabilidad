@@ -66,7 +66,7 @@ public class Controlador_Programacion {
             pgservice.guardarprogramacionempleadoservicio(pe, codeempleado, codeservicio);
         }
 
-        return "redirect:/listarprogramacion";
+        return "redirect:/listadeprogramacion";
     }
 
     @GetMapping("/eliminarprogramacion/{codigoprogramacion}")
@@ -76,7 +76,7 @@ public class Controlador_Programacion {
 //        log.info("los datos de la programacion son: {} ",pe);
         pgservice.eliminarprogramacion(pe);
         System.out.println("eliminar programacion");
-        return "redirect:/listarprogramacion";
+        return "redirect:/listadeprogramacion";
     }
 
     @GetMapping("/editarprogramacion")
@@ -84,5 +84,7 @@ public class Controlador_Programacion {
         System.out.println("editar programacion");
         return "redirect:/";
     }
+    
+    
 
 }

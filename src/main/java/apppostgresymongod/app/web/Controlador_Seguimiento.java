@@ -142,7 +142,7 @@ public class Controlador_Seguimiento {
         modelo.addAttribute("trazabilidad", new trazabilidad());
         return "trazabilidad/formulariotrazabilidad";
     }
-
+    
     @GetMapping("/listadeprogramacion")
     public String listaprogramacion(Model modelo) {
         modelo.addAttribute("listaprogramacion", peservice.listarprogramacion());

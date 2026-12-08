@@ -81,41 +81,50 @@
                             <tr th:each="listraza, contador : ${listatrazabilidad}">
                                 <td th:text="${contador.count}"></td>
 
-                                <td th:text="${listraza.fechaprogramacioninicio}"></td>
+                                <td th:text="${listraza.fechaasignada}"></td>
 
-                                <td th:text="${listraza.fechaprogramacionfin}"></td>
-<!--<td th:text="${listraza.estado}"></td>-->
-                                <td th:text="${#strings.isEmpty(listraza.estado)?'no asignado':listraza.estado}"></td>
+                                <td th:text="${listraza.fechaactualizada}"></td>
+                                <!--<td th:text="${listraza.estado}"></td>-->
+                                <td th:text="${#strings.isEmpty(listraza.estadoasignacion)?'no asignado':listraza.estadoasignacion}"></td>
 
-                                <td th:text="${listraza.descripciontarea==null?'vacio':listraza.descripciontarea}"></td>
+                                <!-- th:text="${listraza?.listatrazabilidad}?:'vacio'" -->
+                                <td>
+                                    <div th:each="tareas : ${listraza.listatrazabilidad}"
+                                         th:text="${tareas?.estado}">
+                                    </div>
+                                </td>
 
-                                <td th:text="${listraza.programaasignado?.empleado?.nombres}"></td>
+                                <td th:text="${listraza?.empleado?.nombres}"></td>
 
                                 <td>
-                                    <a th:href="@{'/eliminartrazabilidad/' + ${listraza.codigotrazabilidad}}"
+                                    <a th:href="@{'/eliminartrazabilidad/' + ${listraza.codigoprogramacion}}"
                                        class="btn btn-danger btn-sm btn-custom">
                                         Eliminar
                                     </a>
-                                    <a th:href="@{/editartrazabilidad(codigotrazabilidad=${listraza.codigotrazabilidad})}"
+                                    <a th:href="@{/editartrazabilidad(codigotrazabilidad=${listraza.codigoprogramacion})}"
                                        class="btn btn-success btn-sm btn-custom">
                                         Editar
                                     </a>
-                                    <th:block th:if="${listraza.estado == 'comenzado'}">
-                                        <a th:href="@{'/agregartrazabilidadprogramacion/'+${listraza.programaasignado.codigoprogramacion}+'/'+${listraza.codigotrazabilidad}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                    <th:block th:if="${listraza.estadoasignacion == 'comenzado'}">
+                                        <a th:href="@{'/agregartrazabilidadprogramacion/'+${listraza.programaasignado.codigoprogramacion}+'/'+${listraza.codigoprogramacion}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
                                                 <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
                                                 <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
                                             </svg>
                                         </a>
                                     </th:block>
-                                    <th:block th:if="${listraza.estado=='en ejecucion de la actividad'} or ${#strings.isEmpty(listraza.estado)}">
-                                        <a th:href="@{'/agregartrazabilidadprogramacion/'+${listraza.programaasignado.codigoprogramacion}+'/'+${listraza.codigotrazabilidad}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                    <th:block th:if="${listraza.estadoasignacion=='en ejecucion de la actividad'} or ${#strings.isEmpty(listraza.estadoasignacion)}">
+                                        <a th:href="@{'/agregartrazabilidadprogramacion/'+${listraza.codigoprogramacion}+'/'+${listraza.codigoprogramacion}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
                                                 <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
                                                 <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
                                             </svg>
                                         </a>
                                     </th:block>
-                                    <th:block th:if="${listraza.estado=='agregar'}">
-                                        <p>Agregar elemento</p>
+                                    <th:block th:if="${listraza.estadoasignacion=='asignado'}">
+                                        <th:block th:if="${listraza.estadoasignacion=='asignado'}">
+                                            <a th:href="@{/tareasprogramadas}+'/'+${listraza.codigoprogramacion}" th:text="${'Agregar actividad'}"
+                                               class="btn btn-light btn-sm btn-custom">
+                                            </a>
+                                        </th:block>
                                     </th:block>
                                 </td>
                             </tr>
